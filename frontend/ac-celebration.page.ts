@@ -5,6 +5,11 @@ interface AcConfig {
     duration: number;
 }
 
+function getDomainId(): string {
+    const m = window.location.pathname.match(/\/d\/([^/]+)/);
+    return m ? m[1] : '';
+}
+
 const celebratedRecords = new Set<string>();
 
 addPage(new NamedPage('record_detail', async () => {
@@ -13,7 +18,9 @@ addPage(new NamedPage('record_detail', async () => {
 
     let config: AcConfig;
     try {
-        const res = await fetch('/ac-celebration/config', { credentials: 'same-origin' });
+        const domainId = getDomainId();
+        const url = domainId ? `/ac-celebration/config?domainId=${domainId}` : '/ac-celebration/config';
+        const res = await fetch(url, { credentials: 'same-origin' });
         config = await res.json();
     } catch {
         return;

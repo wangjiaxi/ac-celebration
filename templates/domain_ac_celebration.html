@@ -1,0 +1,26 @@
+{% extends "domain_base.html" %}
+{% block domain_content %}
+<div class="section">
+  <div class="section__body typo">
+    <form method="post">
+      <div class="row">
+        <div class="medium-10 columns form__item">
+          <label>
+            {{ _('ac_celebration_imageUrl') }}
+            <input name="imageUrl" value="{{ imageUrl }}" class="textbox" autofocus>
+          </label>
+          <label>
+            {{ _('ac_celebration_duration') }}
+            <input name="duration" value="{{ duration }}" class="textbox" type="number" min="1">
+          </label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="medium-10 columns form__item end">
+          <button class="rounded primary button" type="submit">{{ _('ac_celebration_save') }}</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

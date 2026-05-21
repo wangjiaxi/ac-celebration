@@ -15,18 +15,20 @@ Hydro OJ 插件 — 提交代码 AC 后自动弹出庆祝图片。
 
 ## 一键安装
 
-在 Hydro 服务器上执行：
+在 Hydro 服务器上执行（按 Hydro 官方文档标准，插件路径使用 `/root/` 下）：
 
 ```bash
-# 1. 克隆插件到任意目录
+# 1. 克隆插件
 git clone https://github.com/wangjiaxi/ac-celebration.git /root/ac-celebration
 
-# 2. 注册插件（使用绝对路径）
+# 2. 注册插件（必须使用绝对路径）
 hydrooj addon add /root/ac-celebration
 
 # 3. 重启 Hydro
 pm2 restart hydrooj
 ```
+
+> **注意：** `hydrooj addon add` 要求绝对路径。插件未发布到 npm，因此不能用 `yarn add` + `hydrooj addon add <包名>` 的方式安装。
 
 ## 启用和配置
 

@@ -1,0 +1,12 @@
+{
+  "name": "ac-celebration",
+  "version": "1.0.0",
+  "description": "AC Celebration - 提交代码AC后显示庆祝图片",
+  "main": "index.ts",
+  "files": [
+    "frontend"
+  ],
+  "hydro": {
+    "cli": false
+  }
+}
